@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kumbeswarar Temple | Sacred Heritage of Kumbakonam</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ======================
+           GLOBAL STYLES & VARIABLES
+           ====================== */
+        :root {
+            --primary-gold: #D4AF37;
+            --secondary-gold: #B8860B;
+            --deep-maroon: #4A0000;
+            --dark-maroon: #3A0000;
+            --ivory: #FFFFF0;
+            --light-ivory: #FDFDF5;
+            --charcoal: #2C2C2C;
+            --temple-red: #8B0000;
+            --soft-shadow: 0 4px 25px rgba(0, 0, 0, 0.12);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --border-radius: 12px;
+            --border-radius-lg: 20px;
+            --section-padding: 100px 5%;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--charcoal);
+            background-color: var(--light-ivory);
+            line-height: 1.7;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.03) 0%, transparent 25%),
+                radial-gradient(circle at 90% 80%, rgba(139, 0, 0, 0.04) 0%, transparent 30%);
+            z-index: -1;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 1.2rem;
+            color: var(--deep-maroon);
+        }
+        
+        h1 {
+            font-size: 4.5rem;
+            letter-spacing: -1px;
+            margin-bottom: 1.5rem;
+        }
+        
+        h2 {
+            font-size: 2.8rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        h2::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 70px;
+            height: 3px;
+            background: var(--primary-gold);
+            border-radius: 2px;
+        }
+        
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section {
+            padding: var(--section-padding);
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 70px;
+        }
+        
+        .section-title h2 {
+            display: block;
+            margin: 0 auto 25px;
+        }
+        
+        .section-title p {
+            font-size: 1.25rem;
+            color: var(--temple-red);
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title p::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 2px;
+            background: var(--primary-gold);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary-gold);
+            color: var(--deep-maroon);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 16px 45px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: var(--transition);
+            border: 2px solid var(--primary-gold);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--secondary-gold);
+            z-index: -1;
+            transition: var(--transition);
+            transform: scaleX(0);
+            transform-origin: right;
+        }
+        
+        .btn:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-gold);
+            border-color: var(--primary-gold);
+        }
+        
+        .btn-outline::after {
+            background: var(--primary-gold);
+        }
+        
+        .btn-outline:hover {
+            color: var(--deep-maroon);
+        }
+        
+        /* ======================
+           HEADER & NAVIGATION
+           ====================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: var(--transition);
+        }
+        
+        header.scrolled {
+            background: rgba(255, 255, 240, 0.95);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            padding: 12px 0;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.8rem;
+            color: var(--primary-gold);
+        }
+        
+        .logo-text h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0;
+            background: linear-gradient(to right, var(--deep-maroon), var(--temple-red));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        
+        .logo-text p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: var(--temple-red);
+            margin-top: -5px;
+            letter-spacing: 2px;
+            font-weight: 300;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+        
+        nav ul li a {
+            color: var(--deep-maroon);
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 1.05rem;
+            padding: 8px 0;
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        nav ul li a::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gold);
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover::after,
+        nav ul li a.active::after {
+            width: 100%;
+        }
+        
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--temple-red);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--deep-maroon);
+            font-size: 1.8rem;
+            cursor: pointer;
+            z-index: 2000;
+        }
+        
+        /* ======================
+           HERO SECTION
+           ====================== */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(30, 0, 0, 0.75), rgba(74, 0, 0, 0.85)), url('https://images.unsplash.com/photo-1585544671081-4e8f85a782ec?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--ivory);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, rgba(139, 0, 0, 0.35) 70%);
+            z-index: 1;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .hero h1 {
+            font-size: 5.5rem;
+            margin-bottom: 25px;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+        
+        .hero p {
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+        
+        .scroll-down {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--ivory);
+            font-size: 1.8rem;
+            animation: bounce 2s infinite;
+            z-index: 2;
+        }
+        
+        /* ======================
+           HISTORY SECTION
+           ====================== */
+        #history {
+            background-color: var(--ivory);
+        }
+        
+        .history-content {
+            max-width: 850px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: var(--border-radius-lg);
+            padding: 50px;
+            box-shadow: var(--soft-shadow);
+            position: relative;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .history-content::before {
+            content: """;
+            position: absolute;
+            top: -25px;
+            left: 20px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 12rem;
+            color: rgba(212, 175, 55, 0.15);
+            line-height: 1;
+            z-index: 0;
+        }
+        
+        .history-content p {
+            position: relative;
+            z-index: 1;
+            font-size: 1.25rem;
+            line-height: 1.8;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, rgba(212, 175, 55, 0.25) 0%, rgba(212, 175, 55, 0) 100%);
+            padding: 0 8px;
+            border-radius: 3px;
+            font-weight: 600;
+            color: var(--temple-red);
+        }
+        
+        /* ======================
+           POOJA BOOKING SECTION
+           ====================== */
+        .pooja-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .pooja-card {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--soft-shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .pooja-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+        }
+        
+        .pooja-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--primary-gold);
+        }
+        
+        .pooja-img {
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, var(--deep-maroon), var(--temple-red));
+            color: white;
+            font-size: 4.5rem;
+        }
+        
+        .pooja-content {
+            padding: 30px;
+        }
+        
+        .pooja-content h3 {
+            font-size: 1.9rem;
+            color: var(--deep-maroon);
+            margin-bottom: 15px;
+        }
+        
+        .pooja-content ul {
+            margin: 20px 0;
+            padding-left: 25px;
+        }
+        
+        .pooja-content li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .pooja-content li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--primary-gold);
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+        
+        .booking-form {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--soft-shadow);
+            padding: 40px;
+            margin-top: 50px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--deep-maroon);
+            font-size: 1.05rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.05rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+            outline: none;
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background: var(--temple-red);
+            color: white;
+            border: none;
+            padding: 16px 45px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.3);
+        }
+        
+        .submit-btn:hover {
+            background: var(--deep-maroon);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(139, 0, 0, 0.4);
+        }
+        
+        /* ======================
+           PRASADHAM SECTION
+           ====================== */
+        #prasadham {
+            background: linear-gradient(to bottom right, var(--light-ivory), var(--ivory));
+        }
+        
+        .prasadham-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+            margin-top: 50px;
+        }
+        
+        .prasadham-card {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--soft-shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .prasadham-card::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            z-index: 0;
+        }
+        
+        .prasadham-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .prasadham-icon {
+            font-size: 4.2rem;
+            color: var(--primary-gold);
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .prasadham-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .prasadham-card p {
+            position: relative;
+            z-index: 1;
+            font-size: 1.05rem;
+        }
+        
+        /* ======================
+           GALLERY SECTION
+           ====================== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .gallery-item {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--soft-shadow);
+            height: 280px;
+            background-size: cover;
+            background-position: center;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .gallery-item::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(74, 0, 0, 0.8), transparent 70%);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 1;
+        }
+        
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+        
+        .gallery-item:nth-child(1) { background-image: url('https://images.unsplash.com/photo-1585544671081-4e8f85a782ec?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80'); }
+        .gallery-item:nth-child(2) { background-image: url('https://images.unsplash.com/photo-1605145678622-6efb6994f6e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80'); }
+        .gallery-item:nth-child(3) { background-image: url('https://images.unsplash.com/photo-1590070807425-2c2b861a89de?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80'); }
+        .gallery-item:nth-child(4) { background-image: url('https://images.unsplash.com/photo-1589919299303-7c3b9c372ecc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80'); }
+        .gallery-item:nth-child(5) { background-image: url('https://images.unsplash.com/photo-1605145770203-4a32591e8b0a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80'); }
+        .gallery-item:nth-child(6) { background-image: url('https://images.unsplash.com/photo-1585543883371-86831a5a4c86?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80'); }
+        
+        .gallery-item span {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: white;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 500;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: var(--transition);
+            z-index: 2;
+        }
+        
+        .gallery-item:hover span {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* ======================
+           CONTACT SECTION
+           ====================== */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            margin-top: 50px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+        }
+        
+        .contact-card {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: 35px;
+            box-shadow: var(--soft-shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(212, 175, 55, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            font-size: 2.2rem;
+            color: var(--primary-gold);
+        }
+        
+        .contact-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .contact-card p, .contact-card a {
+            color: var(--charcoal);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+        
+        .contact-card a:hover {
+            color: var(--primary-gold);
+        }
+        
+        .timings-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px 30px;
+            width: 100%;
+            margin-top: 15px;
+            text-align: left;
+        }
+        
+        .timings-grid div {
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .timings-grid div:last-child {
+            border-bottom: none;
+        }
+        
+        .timings-grid span:first-child {
+            font-weight: 500;
+            color: var(--deep-maroon);
+        }
+        
+        /* ======================
+           FOOTER
+           ====================== */
+        footer {
+            background: linear-gradient(135deg, var(--dark-maroon), var(--deep-maroon));
+            color: var(--ivory);
+            padding: 80px 5% 30px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 45px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.9rem;
+            color: var(--primary-gold);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+        
+        .footer-col h3::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 45px;
+            height: 2px;
+            background: var(--primary-gold);
+        }
+        
+        .footer-col p {
+            margin-bottom: 20px;
+            opacity: 0.85;
+            line-height: 1.8;
+        }
+        
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 240, 0.85);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.05rem;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .footer-links a::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--primary-gold);
+            font-weight: bold;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-gold);
+            padding-left: 25px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1.3rem;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background: var(--primary-gold);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1.05rem;
+            opacity: 0.8;
+            margin-top: 20px;
+        }
+        
+        /* ======================
+           ANIMATIONS
+           ====================== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-20px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+        
+        /* ======================
+           RESPONSIVE DESIGN
+           ====================== */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 4rem;
+            }
+            
+            .hero h1 {
+                font-size: 4.5rem;
+            }
+            
+            .section {
+                padding: 80px 5%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 85px;
+                right: -100%;
+                flex-direction: column;
+                background: rgba(255, 255, 240, 0.98);
+                width: 85%;
+                height: calc(100vh - 85px);
+                padding: 40px 30px;
+                box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+                transition: var(--transition);
+                gap: 25px;
+                align-items: flex-start;
+            }
+            
+            nav ul.active {
+                right: 0;
+            }
+            
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.5rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 350px;
+                padding: 15px;
+            }
+            
+            .history-content {
+                padding: 35px 25px;
+            }
+            
+            .booking-form {
+                padding: 30px 25px;
+            }
+            
+            .timings-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 3.2rem;
+            }
+            
+            h2 {
+                font-size: 2.3rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.35rem;
+            }
+            
+            .section-title p {
+                font-size: 1.1rem;
+            }
+            
+            .section {
+                padding: 70px 5%;
+            }
+            
+            .logo-text h1 {
+                font-size: 1.9rem;
+            }
+            
+            .logo-text p {
+                font-size: 0.95rem;
+            }
+            
+            .history-content::before {
+                font-size: 9rem;
+                top: -15px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .gallery-item {
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-temple"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Kumbeswarar Temple</h1>
+                    <p>Kumbakonam, Tamil Nadu</p>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul id="main-menu">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#history">History</a></li>
+                    <li><a href="#pooja">Special Poojas</a></li>
+                    <li><a href="#prasadham">Prasadam</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Visit Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>Sanctuary of Divine Grace</h1>
+            <p>Experience the sacred presence of Lord Kumbeswarar in one of South India's most revered ancient temples</p>
+            <div class="hero-buttons">
+                <a href="#pooja" class="btn">Book Pooja</a>
+                <a href="#history" class="btn btn-outline">Temple Heritage</a>
+            </div>
+        </div>
+        <a href="#history" class="scroll-down">
+            <i class="fas fa-chevron-down"></i>
+        </a>
+    </section>
+
+    <!-- History Section -->
+    <section class="section" id="history">
+        <div class="container">
+            <div class="section-title">
+                <p>Timeless Legacy</p>
+                <h2>Sacred Heritage</h2>
+            </div>
+            <div class="history-content">
+                <p>The Kumbeswarar Temple, dedicated to Lord Shiva, stands as one of the oldest and most significant temples in Kumbakonam. Built in the <span class="highlight">7th century CE</span> by Chola King Aditya I, this temple showcases magnificent Dravidian architecture with its towering gopurams and intricate stone carvings that have withstood centuries of devotion.</p>
+                <p>According to sacred legend, the temple marks the spot where Lord Brahma's <span class="highlight">pot (kumbha)</span> containing the seed of creation fell after the great cosmic deluge, giving Kumbakonam its name and sanctity. The temple is intrinsically linked to the sacred Mahamaham tank, where the grand Mahamaham festival occurs once every 12 years, attracting millions of devotees seeking spiritual purification.</p>
+                <p>The temple complex houses several shrines, with the main deity being Lord Kumbeswarar (Shiva) and Goddess Mangalambigai (Parvati). Its historical significance is enhanced by inscriptions from various dynasties including the Cholas, Pandyas, and Vijayanagara rulers, making it a living testament to South India's rich spiritual heritage and architectural brilliance.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pooja Booking Section -->
+    <section class="section" id="pooja" style="background-color: #f8f5f0;">
+        <div class="container">
+            <div class="section-title">
+                <p>Sacred Rituals</p>
+                <h2>Special Pooja Services</h2>
+            </div>
+            <div class="pooja-container">
+                <div class="pooja-card">
+                    <div class="pooja-img">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="pooja-content">
+                        <h3>Maha Abhishekam</h3>
+                        <p>Sacred bathing ceremony of the deity with milk, honey, sandalwood, and other holy substances.</p>
+                        <ul>
+                            <li>Daily at 6:30 AM</li>
+                            <li>Duration: 45 minutes</li>
+                            <li>Special arrangements on Pradosham</li>
+                            <li>Includes sacred prasadam</li>
+                        </ul>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+                <div class="pooja-card">
+                    <div class="pooja-img">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="pooja-content">
+                        <h3>Archana</h3>
+                        <p>Personalized worship with 108 flowers and sacred chants dedicated to your family's wellbeing.</p>
+                        <ul>
+                            <li>Available 3 sessions daily</li>
+                            <li>Personalized name chanting</li>
+                            <li>Includes special prasadam</li>
+                            <li>Certificate of participation</li>
+                        </ul>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+                <div class="pooja-card">
+                    <div class="pooja-img">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <div class="pooja-content">
+                        <h3>Rudrabhishekam</h3>
+                        <p>Powerful Vedic ritual with chanting of Rudram and special offerings to Lord Shiva for prosperity.</p>
+                        <ul>
+                            <li>Weekdays: 8:00 AM & 5:00 PM</li>
+                            <li>Weekends: Additional 10:00 AM slot</li>
+                            <li>Requires prior booking</li>
+                            <li>Includes homam and prasadam</li>
+                        </ul>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="booking-form">
+                <h3 style="text-align: center; margin-bottom: 30px; color: var(--deep-maroon);">Pooja Inquiry Form</h3>
+                <form id="pooja-inquiry">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pooja-type">Pooja Type</label>
+                        <select id="pooja-type" class="form-control" required>
+                            <option value="">Select Pooja Service</option>
+                            <option value="abhishekam">Maha Abhishekam</option>
+                            <option value="archana">Archana</option>
+                            <option value="rudrabhishekam">Rudrabhishekam</option>
+                            <option value="other">Other Special Pooja</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Preferred Date</label>
+                        <input type="date" id="date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Special Requests</label>
+                        <textarea id="message" class="form-control" placeholder="Any specific requirements or requests..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Submit Inquiry</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prasadam Section -->
+    <section class="section" id="prasadham">
+        <div class="container">
+            <div class="section-title">
+                <p>Blessed Offerings</p>
+                <h2>Temple Prasadam</h2>
+            </div>
+            <div class="prasadham-container">
+                <div class="prasadham-card">
+                    <div class="prasadham-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Daily Prasadam</h3>
+                    <p>Sacred rice offerings (Pongal & Puliyodarai) prepared in temple kitchens with devotion and traditional methods. Served daily after morning and evening poojas to all devotees.</p>
+                </div>
+                <div class="prasadham-card">
+                    <div class="prasadham-icon">
+                        <i class="fas fa-candy"></i>
+                    </div>
+                    <h3>Sacred Laddu</h3>
+                    <p>Famous Kumbakonam temple laddu made with premium ingredients including cashews, raisins, and cardamom. Available throughout temple hours at the prasadam counter.</p>
+                </div>
+                <div class="prasadham-card">
+                    <div class="prasadham-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Annadhanam</h3>
+                    <p>Divine food service offered to all visitors daily at noon. This sacred tradition of feeding devotees embodies the temple's commitment to compassion and community service.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section" id="gallery" style="background-color: var(--ivory);">
+        <div class="container">
+            <div class="section-title">
+                <p>Divine Moments</p>
+                <h2>Temple Gallery</h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item"><span>Gopuram</span></div>
+                <div class="gallery-item"><span>Sanctum</span></div>
+                <div class="gallery-item"><span>Mahamaham Tank</span></div>
+                <div class="gallery-item"><span>Festival Celebration</span></div>
+                <div class="gallery-item"><span>Temple Corridor</span></div>
+                <div class="gallery-item"><span>Sacred Nandi</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <p>Plan Your Visit</p>
+                <h2>Visitor Information</h2>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3>Temple Address</h3>
+                        <p>Kumbeswarar Temple</p>
+                        <p>Temple Car Street,</p>
+                        <p>Kumbakonam, Tamil Nadu 612001</p>
+                        <p>India</p>
+                        <a href="#" style="margin-top: 10px; display: inline-block; font-weight: 500;">
+                            <i class="fas fa-directions"></i> Get Directions
+                        </a>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Temple Timings</h3>
+                        <div class="timings-grid">
+                            <div><span>Morning Darshan</span><span>6:00 AM - 12:30 PM</span></div>
+                            <div><span>Afternoon Break</span><span>12:30 PM - 4:00 PM</span></div>
+                            <div><span>Evening Darshan</span><span>4:00 PM - 9:00 PM</span></div>
+                            <div><span>Special Poojas</span><span>6:30 AM, 8:00 AM, 7:00 PM</span></div>
+                        </div>
+                        <p style="margin-top: 15px; font-weight: 500; color: var(--temple-red);">
+                            <i class="fas fa-info-circle"></i> Temple closed during afternoon break
+                        </p>
+                    </div>
+                </div>
+                <div class="contact-card" style="align-self: flex-start;">
+                    <div class="contact-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Contact Details</h3>
+                    <p><i class="fas fa-phone"></i> <strong>Temple Office:</strong> +91 435 242 5100</p>
+                    <p><i class="fas fa-phone"></i> <strong>Pooja Booking:</strong> +91 435 242 5101</p>
+                    <p><i class="fas fa-envelope"></i> <strong>Email:</strong> admin@kumbeswarartemple.org</p>
+                    <p><i class="fas fa-building"></i> <strong>Office Hours:</strong> 8:00 AM - 8:00 PM (Daily)</p>
+                    <div class="social-links" style="margin-top: 25px;">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Kumbeswarar Temple</h3>
+                    <p>One of the oldest Shiva temples in South India, renowned for its architectural grandeur and spiritual significance since the 7th century. A sacred abode where divinity and heritage converge.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#history">Temple History</a></li>
+                        <li><a href="#pooja">Pooja Booking</a></li>
+                        <li><a href="#prasadham">Prasadam Details</a></li>
+                        <li><a href="#gallery">Temple Gallery</a></li>
+                        <li><a href="#contact">Visitor Guidelines</a></li>
+                        <li><a href="#">Festival Calendar</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Festival Calendar</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Mahamaham Festival (Every 12 years)</a></li>
+                        <li><a href="#">Maha Shivaratri (Feb-Mar)</a></li>
+                        <li><a href="#">Aippasi Annabhishekam (Oct-Nov)</a></li>
+                        <li><a href="#">Margazhi Festival (Dec-Jan)</a></li>
+                        <li><a href="#">Arudra Darshan (Dec-Jan)</a></li>
+                        <li><a href="#">Thai Poosam (Jan-Feb)</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Visitor Guidelines</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Dress Code Requirements</a></li>
+                        <li><a href="#">Darshan Timings</a></li>
+                        <li><a href="#">Pooja Schedules</a></li>
+                        <li><a href="#">Accommodation Options</a></li>
+                        <li><a href="#">Nearby Sacred Sites</a></li>
+                        <li><a href="#">Temple Etiquette</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 Kumbeswarar Temple Administration. All Rights Reserved.</p>
+                <p>This is the official website of Kumbeswarar Temple, Kumbakonam. Beware of unauthorized booking agents.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mainMenu = document.getElementById('main-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainMenu.classList.toggle('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (mainMenu.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+                document.body.style.overflow = 'hidden';
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#main-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mainMenu.classList.remove('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+                document.body.style.overflow = 'auto';
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Form submission handling
+        const poojaForm = document.getElementById('pooja-inquiry');
+        if(poojaForm) {
+            poojaForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you for your inquiry! We will contact you shortly regarding your pooja booking.');
+                poojaForm.reset();
+            });
+        }
+        
+        // Initialize header state
+        if(window.scrollY > 100) {
+            document.querySelector('header').classList.add('scrolled');
+        }
+    </script>
+</body>
+</html>
